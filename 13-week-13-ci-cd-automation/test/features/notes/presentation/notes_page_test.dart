@@ -10,18 +10,12 @@ import '../../../support/fake_note_repository.dart';
 void main() {
   Widget createTestApp(FakeNoteRepository repository) {
     return ProviderScope(
-      overrides: [
-        noteRepositoryProvider.overrideWithValue(repository),
-      ],
+      overrides: [noteRepositoryProvider.overrideWithValue(repository)],
       child: const MaterialApp(home: NotesPage()),
     );
   }
 
-  Note createNote({
-    required int id,
-    required String title,
-    String body = '',
-  }) {
+  Note createNote({required int id, required String title, String body = ''}) {
     return Note(
       id: id,
       title: title,
@@ -62,9 +56,7 @@ void main() {
       expect(find.text('Belum ada catatan.'), findsOneWidget);
     });
 
-    testWidgets('menampilkan pesan validasi jika judul kosong', (
-      tester,
-    ) async {
+    testWidgets('menampilkan pesan validasi jika judul kosong', (tester) async {
       final repository = FakeNoteRepository();
 
       await tester.pumpWidget(createTestApp(repository));
@@ -101,7 +93,10 @@ void main() {
 
       expect(find.text('Rangkuman Metopen'), findsOneWidget);
       expect(repository.notes, hasLength(1));
-      expect(repository.notes.single.body, 'Menyusun rancangan metode penelitian.');
+      expect(
+        repository.notes.single.body,
+        'Menyusun rancangan metode penelitian.',
+      );
     });
 
     testWidgets('menampilkan pesan jika repository gagal menyimpan', (

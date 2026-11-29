@@ -22,7 +22,12 @@ void main() {
 
     test('mengembalikan null jika chunk tidak memiliki teks', () {
       expect(extractGeminiText({'candidates': []}), isNull);
-      expect(extractGeminiText({'usageMetadata': {'totalTokenCount': 10}}), isNull);
+      expect(
+        extractGeminiText({
+          'usageMetadata': {'totalTokenCount': 10},
+        }),
+        isNull,
+      );
     });
 
     test('menghasilkan error jika API mengirim payload error', () {

@@ -72,7 +72,8 @@ class AiChatController extends Notifier<AiChatState> {
   }
 
   Future<void> retryLastMessage() async {
-    if (state.isLoading || !state.messages.any((m) => m.role == ChatRole.user)) {
+    if (state.isLoading ||
+        !state.messages.any((m) => m.role == ChatRole.user)) {
       return;
     }
     await _requestReply(state.messages);
@@ -133,13 +134,18 @@ class AiChatController extends Notifier<AiChatState> {
         state = state.copyWith(
           messages: [
             ...conversation,
-            ChatMessage(role: ChatRole.model, text: normalizeGeminiResponseText(responseBuffer.toString())),
+            ChatMessage(
+              role: ChatRole.model,
+              text: normalizeGeminiResponseText(responseBuffer.toString()),
+            ),
           ],
           isLoading: true,
         );
       }
 
-      final responseText = normalizeGeminiResponseText(responseBuffer.toString()).trim();
+      final responseText = normalizeGeminiResponseText(
+        responseBuffer.toString(),
+      ).trim();
       if (responseText.isEmpty) {
         state = state.copyWith(
           messages: [
