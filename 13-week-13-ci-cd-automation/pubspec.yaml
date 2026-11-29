@@ -46,6 +46,7 @@ dependencies:
   flutter_markdown_plus: ^1.0.12
   sqflite_common_ffi_web: ^1.2.0
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,5 +1,5 @@
 import 'package:campus_notify/features/ai_chat/data/repositories/gemini_ai_chat_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
@@ -489,11 +489,10 @@ class _MessageBubble extends StatelessWidget {
                 data: normalizeGeminiResponseText(message.text),
                 selectable: true,
                 softLineBreak: true,
-                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                    .copyWith(
-                      p: Theme.of(context).textTheme.bodyMedium,
-                      blockSpacing: 8,
-                    ),
+                styleSheet: MarkdownStyleSheet(
+                  p: Theme.of(context).textTheme.bodyMedium,
+                  blockSpacing: 8,
+                ),
               ),
       ),
     );
