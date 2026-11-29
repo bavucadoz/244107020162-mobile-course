@@ -158,9 +158,7 @@ Stream<String> parseGeminiSseStream(Stream<List<int>> byteStream) async* {
 /// Removes a stray standalone leading colon sometimes included in generated
 /// Markdown, without changing normal punctuation inside the answer.
 String normalizeGeminiResponseText(String input) {
-  return input
-      .replaceFirst(RegExp(r'^\s*:\s*(?:\r?\n)+'), '')
-      .trimLeft();
+  return input.replaceFirst(RegExp(r'^\s*:\s*(?:\r?\n)+'), '').trimLeft();
 }
 
 class GeminiAiChatRepository implements AiChatRepository {
@@ -202,9 +200,7 @@ class GeminiAiChatRepository implements AiChatRepository {
 
     try {
       if (data is ResponseBody) {
-        rawBody = await utf8.decoder
-            .bind(data.stream.cast<List<int>>())
-            .join();
+        rawBody = await utf8.decoder.bind(data.stream.cast<List<int>>()).join();
       } else if (data is String) {
         rawBody = data;
       } else if (data is Map) {
@@ -239,7 +235,9 @@ class GeminiAiChatRepository implements AiChatRepository {
 
   String _formatDioError(DioException error, String? details) {
     final status = error.response?.statusCode;
-    final suffix = details == null || details.isEmpty ? '' : '\nDetail: $details';
+    final suffix = details == null || details.isEmpty
+        ? ''
+        : '\nDetail: $details';
 
     if (status == 400) {
       return 'Permintaan Gemini ditolak (HTTP 400). Periksa format request dan parameter model.$suffix';
@@ -271,7 +269,7 @@ class GeminiAiChatRepository implements AiChatRepository {
       case DioExceptionType.cancel:
         return 'Request Gemini dibatalkan.';
       default:
-        return 'Request Gemini gagal${status == null ? '' : ' (HTTP $status)' }.$suffix';
+        return 'Request Gemini gagal${status == null ? '' : ' (HTTP $status)'}.$suffix';
     }
   }
 
@@ -335,8 +333,9 @@ class GeminiAiChatRepository implements AiChatRepository {
       }
 
       String? finishReason;
-      await for (final event in
-          parseGeminiSseEvents(body.stream.cast<List<int>>())) {
+      await for (final event in parseGeminiSseEvents(
+        body.stream.cast<List<int>>(),
+      )) {
         if (event.text != null) yield event.text!;
         if (event.finishReason != null) {
           finishReason = event.finishReason;

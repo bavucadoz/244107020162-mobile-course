@@ -44,9 +44,8 @@ class _NotesPageState extends ConsumerState<NotesPage> {
 
     if (!mounted) return;
     if (result.failure != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.failure!.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(result.failure!.message)));
       return;
     }
 
@@ -208,9 +207,8 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
       return;
     }
 
-    Navigator.of(context).pop(
-      _NoteDraft(title: title, body: _bodyController.text.trim()),
-    );
+    Navigator.of(context)
+        .pop(_NoteDraft(title: title, body: _bodyController.text.trim()));
   }
 
   @override
@@ -267,10 +265,7 @@ class ErrorView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(message, style: const TextStyle(color: Colors.red)),
-          ElevatedButton(
-            onPressed: onRetry,
-            child: const Text('Coba Lagi'),
-          ),
+          ElevatedButton(onPressed: onRetry, child: const Text('Coba Lagi')),
         ],
       ),
     );

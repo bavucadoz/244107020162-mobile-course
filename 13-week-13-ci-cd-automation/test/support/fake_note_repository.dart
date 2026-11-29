@@ -14,9 +14,8 @@ class FakeNoteRepository implements NoteRepository {
   }) : _notes = List<Note>.of(initialNotes),
        _nextId = initialNotes.fold<int>(
          1,
-         (next, note) => note.id != null && note.id! >= next
-             ? note.id! + 1
-             : next,
+         (next, note) =>
+             note.id != null && note.id! >= next ? note.id! + 1 : next,
        );
 
   final List<Note> _notes;
@@ -86,10 +85,7 @@ class FakeNoteRepository implements NoteRepository {
     if (error != null) {
       return (count: 0, failure: LocalFailure(error));
     }
-    return (
-      count: _notes.where((note) => note.dirty).length,
-      failure: null,
-    );
+    return (count: _notes.where((note) => note.dirty).length, failure: null);
   }
 
   @override

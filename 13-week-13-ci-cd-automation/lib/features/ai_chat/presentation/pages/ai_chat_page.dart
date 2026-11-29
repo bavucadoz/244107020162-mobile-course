@@ -145,10 +145,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
             ),
           ),
           const _ChatErrorBanner(),
-          _ChatComposer(
-            controller: _messageController,
-            onSend: _sendMessage,
-          ),
+          _ChatComposer(controller: _messageController, onSend: _sendMessage),
         ],
       ),
     );
@@ -168,7 +165,8 @@ class _NewConversationButton extends ConsumerWidget {
       tooltip: 'Percakapan baru',
       onPressed: isLoading
           ? null
-          : () => ref.read(aiChatControllerProvider.notifier).clearConversation(),
+          : () =>
+                ref.read(aiChatControllerProvider.notifier).clearConversation(),
       icon: const Icon(Icons.refresh),
     );
   }
@@ -227,15 +225,13 @@ class _ChatMessageList extends ConsumerWidget {
       itemCount: messages.length,
       itemBuilder: (context, index) {
         final message = messages[index];
-        final isPending = isLoading &&
+        final isPending =
+            isLoading &&
             index == messages.length - 1 &&
             message.role == ChatRole.model &&
             message.text.isEmpty;
 
-        return _MessageBubble(
-          message: message,
-          isPending: isPending,
-        );
+        return _MessageBubble(message: message, isPending: isPending);
       },
     );
   }
@@ -403,10 +399,7 @@ class _ApiKeyDialogState extends State<_ApiKeyDialog> {
             onPressed: () => _closeDialog(_ApiKeyDialogAction.delete),
             child: const Text('Hapus key'),
           ),
-        TextButton(
-          onPressed: () => _closeDialog(),
-          child: const Text('Batal'),
-        ),
+        TextButton(onPressed: () => _closeDialog(), child: const Text('Batal')),
         FilledButton(
           key: const Key('save-gemini-api-key-button'),
           onPressed: () {
@@ -491,18 +484,17 @@ class _MessageBubble extends StatelessWidget {
                 child: LinearProgressIndicator(),
               )
             : isUser
-                ? SelectableText(message.text)
-                : MarkdownBody(
-                    data: normalizeGeminiResponseText(message.text),
-                    selectable: true,
-                    softLineBreak: true,
-                    styleSheet: MarkdownStyleSheet.fromTheme(
-                      Theme.of(context),
-                    ).copyWith(
+            ? SelectableText(message.text)
+            : MarkdownBody(
+                data: normalizeGeminiResponseText(message.text),
+                selectable: true,
+                softLineBreak: true,
+                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                    .copyWith(
                       p: Theme.of(context).textTheme.bodyMedium,
                       blockSpacing: 8,
                     ),
-                  ),
+              ),
       ),
     );
   }

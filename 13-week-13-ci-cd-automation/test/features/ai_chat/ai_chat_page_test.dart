@@ -29,14 +29,14 @@ class FakeAiChatRepository implements AiChatRepository {
 void main() {
   Widget createTestApp(FakeAiChatRepository repository) {
     return ProviderScope(
-      overrides: [
-        aiChatRepositoryProvider.overrideWithValue(repository),
-      ],
+      overrides: [aiChatRepositoryProvider.overrideWithValue(repository)],
       child: const MaterialApp(home: AiChatPage()),
     );
   }
 
-  testWidgets('menampilkan welcome state dan peringatan privasi', (tester) async {
+  testWidgets('menampilkan welcome state dan peringatan privasi', (
+    tester,
+  ) async {
     await tester.pumpWidget(createTestApp(FakeAiChatRepository()));
 
     expect(find.text('Halo, saya CampusMate!'), findsOneWidget);
@@ -78,5 +78,4 @@ void main() {
     expect(find.text('API key berhasil disimpan.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-
 }

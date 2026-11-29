@@ -46,10 +46,7 @@ void main() {
     test('menolak judul kosong tanpa memanggil repository', () async {
       final repository = FakeNoteRepository();
       final useCase = SaveNote(repository);
-      final invalidNote = Note(
-        title: '   ',
-        updatedAt: DateTime(2026, 11, 15),
-      );
+      final invalidNote = Note(title: '   ', updatedAt: DateTime(2026, 11, 15));
 
       await expectLater(
         useCase(invalidNote),

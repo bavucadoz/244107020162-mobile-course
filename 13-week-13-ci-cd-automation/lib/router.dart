@@ -8,10 +8,7 @@ final router = GoRouter(
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', builder: (context, state) => const NotesPage()),
-    GoRoute(
-      path: '/ai-chat',
-      builder: (context, state) => const AiChatPage(),
-    ),
+    GoRoute(path: '/ai-chat', builder: (context, state) => const AiChatPage()),
     GoRoute(
       path: '/settings',
       builder: (context, state) => const SettingsPage(),
